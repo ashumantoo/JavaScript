@@ -22,5 +22,5 @@
 --> Event Emitter    
 --> repl
 --> process.argv
---> Streams and Buffere
+--> Streams and Buffer
  

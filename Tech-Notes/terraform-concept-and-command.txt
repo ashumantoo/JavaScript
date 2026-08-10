@@ -1,0 +1,107 @@
+1. terraform init
+
+2. terraform validate
+
+3. terraform plan
+
+4. terraform apply
+
+5. terraform apply --auto-approve
+
+6. terraform destroy
+
+7. terraform destroy --auto-approve
+
+8. terraform refresh : to sync the state of resourcs between terrafrom and cloud provider
+                       By default terraform apply is also do terraform refresh internally 
+
+
+
+
+
+--> Variable : Define a variable to use the same value in multiple places.
+--> Output   : Output or logs some information about the resource directly 
+               in the terminal where terraform apply is getting executed so 
+               that any further task can be perfromed on the basis of these 
+               information.
+
+**************************************** META Arguments ******************************************************
+--> count      : define the no of resource we want to create
+               : If we are using count then in the output we need to access the resource property with the help of [*]
+
+--> for_each   : for_each blocks helps us to create multiple similar object/resources. e.g multiple ec2 instance
+
+--> depends_on : depends_on instruct terraform to perform all the actioned mentioned inside the dependancy object
+                 before performing the action on the object declearing the dependancy.
+
+--> provider   : we can directly provide the provider name in the object itself.
+
+--> providers  : The providers argument instructs Terraform to use the reference provider configuration to create 
+                 the module resources.
+
+--> lifecycle  : with the help of this meta arguments we can customize how terraform perform the lifecycle
+
+
+************************************** TERRAFORM STATE ******************************************************
+--> Terraform creates a file called terraform.tfstate in which that keep track of all status/state and properties
+    of the resources created on cloud provider platform(e.g AWS, GCP etc)
+
+--> It is a json file.
+
+--> - Maps Resources: Links your code to actual cloud resources using unique IDs.
+    - Tracks Metadata: Stores resource dependencies and configuration details.
+    - Improves Performance: Caches resource attributes to speed up terraform plan.    
+
+
+************************************** TERRAFORM IMPORT ******************************************************
+--> To bring existing infrastructure under Terraform management, use the terraform import command
+
+--> Steps: 
+   1. Write the block: Add an import block to your terraform.tf files.
+
+      import {
+        to = aws_instance.web
+        id = "i-1234567890abcdef0"
+      }
+
+  2. Generate configuration: Run the plan command with the generate flag to automatically create the resource schema.
+
+     terraform plan -generate-config-out=generated_resources.tf
+
+  3. Apply changes: Review the generated file and run apply to add the resource to your state.
+     
+     terraform apply
+
+
+************************************* TERRAFORM WORKSPANCE ***********************************************
+-->  Allow you to manage multiple distinct states for a single configuration directory. This lets you 
+     deploy the exact same infrastructure code across separate environments (like development, staging, 
+     and production) without duplicating your files.
+
+--> We need to keep separate workspace and separate branch stragy in git to acheive the multiple environments
+    deployments.     
+
+--> Then map workspace with branch to modify the terraform configuration as the environments and push the code
+    to their respective branches
+        default workspace    -> master branch
+        dev workspace        -> dev branch
+        testing workspace    -> testing branch
+        staging workspace    -> staging branch
+
+--> "default" workspace gets created automatically while doing the terraform init.
+
+--> commands
+     - terraform workspace list — Show all available workspaces.
+     - terraform workspace new <name> — Create a new workspace and switch to it.
+     - terraform workspace select <name> — Switch to an existing workspace.
+     - terraform workspace show — Display the name of the currently active workspace.
+     - terraform workspace delete <name> — Remove an empty or unused workspace.
+
+
+
+************************************* TERRAFORM Modules ***********************************************
+--> Modules in terraforms are the reuseable codes or configuration of resources.
+
+--> There are lots of in-built modules provided by terraform itself. eg. vpc, iam, s3, eks etc.
+
+--> We can build our custom moudle as well which can be reuseable code.

@@ -22,6 +22,16 @@
      10. https://react.dev/reference/react/lazy
 
      11. https://react.dev/reference/react-dom/createPortal
+
+     12. https://namastedev.com/blog/understanding-the-react-fiber-architecture-2/
+
+     13. https://www.freecodecamp.org/news/fix-memory-leaks-in-react-apps/
+
+     14. https://medium.com/@lelianto.eko/understanding-idempotency-in-api-design-use-cases-and-implementation-3d143aac9dd7
+
+     15. https://dev.to/devcorner/security-in-backend-development-one-stop-solution-for-interviews-2cd5
+
+     16. Secure React App: https://www.youtube.com/watch?v=ibKXoU1I3cE
 */
 
 
@@ -320,5 +330,18 @@ There are 3 phase for any web app : Build, Server, Client
  -> Instead of rewriting the entire browser DOM every time a state changes—which is incredibly slow—React creates a 
     lightweight copy of the UI in memory (the Virtual DOM), compares it with the previous version, and calculates 
     the minimum number of changes needed to update the real DOM.
+
+/
+
+/*******************************************************************************************************************
+                                              FIBER ARCHITECTURE
+********************************************************************************************************************
+ -> Reconciliation engin, introduced in react 16.
+
+ -> Supports Incremental Rendering: Breaking down the bigger chunks into smaller chunks
+
+ -> Priority Rendering
+
+ -> Concurrency: Ability to pause for low priority task and complete the hight priority task first
 
 /
