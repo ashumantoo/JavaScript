@@ -1,3 +1,5 @@
+//a word, number, phrase, or sequence that reads the same forwards and backwards.
+//e.g. 121, 484, Madam, radar, racecar
 const isPelindrome = (x) => {
   if (x <= 0) {
     return false;

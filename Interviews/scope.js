@@ -21,7 +21,7 @@ console.log(a, b, c); //10,20,30
 
 // c = 40; Uncaught TypeError : Assignment to constant variable
 
-//by using var keyword we can accessing a veriable before it's decleration and the value will
+//by using var keyword we can access a veriable before it's decleration and the value will
 //be undefined due to the hoisting
 console.log(d); //undefined
 var d;
@@ -60,7 +60,7 @@ function getValue() {
 
 getValue();
 console.log(a, name, b, num1); //10,Mantoo,50,100
-// console.log(f) //Uncaught ReferenceError: f is not defined - BECAUSE variable "f" which is declared with var keyword which has the function level scope and that can not be accessible from outside the function
+// console.log(f) //Uncaught ReferenceError: f is not defined - BECAUSE variable "f" which is declared with var keyword that has function level scope and that can not be accessible from outside the function
 
 
 /********************************************************************************
@@ -136,7 +136,7 @@ let firstCity; // Fine - no error
  *                and this happens during creation phase.
  * 
  * --- let and const variables are also hoisted, but they are not hoisted inside the globle object instead they are hoisted in a seperate state that
- *     called "Temporal Dead Zone
+ *     called "Temporal Dead Zone"
  * 
  * --- Temporal Dead Zone - It is a time between a variable decleration and initialization of let and const variables
  */

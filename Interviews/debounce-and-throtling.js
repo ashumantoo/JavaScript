@@ -84,3 +84,27 @@ function replaceAdjecent(nums, listArr) {
 
 console.log(replaceAdjecent(4, [2, 1, 0, 4]));
 
+
+
+//Revision
+const debounce = (fn, delay) => {
+  let timer;
+  return function (...args) {
+    clearInterval(timer) //Cancel the last call
+    timer = setTimeout(() => {
+      fn(...args)
+    }, delay)
+  }
+}
+
+
+const throttling = (fn, delay) => {
+  let lastCalledTime = 0;
+  return function (...args) {
+    const currentTime = new Date().getTime()
+    if (lastCalledTime - currentTime > delay) {
+      lastCalledTime = currentTime;
+      fn(...args)
+    }
+  }
+}
