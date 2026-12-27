@@ -28,9 +28,11 @@
    --name --> to give custom name for the container otherwise a uniueq id will be created (node-app)
    -d     --> to run created container in detached mode 
           --> detached mode means the docker container will run in the background, it will not block the terminal
+              we will not able to see any logs on the terminal. To see the app logs on the terminal we must run the container
+              without -d mode
 
 5. Delete a docker container from the machine using containerid or containername
-   docker rm <imageId or imageName> -f
+   docker rm <containerId or containerName> -f
    eg.- docker rm node-app -f
    -f --> force flag will force to delete a running container
 
@@ -43,7 +45,7 @@
 
 7. To check the file system of a running container inside the container
    docker exec -it <containername or containerid> bash
-   -it --> flat for interactive mode
+   -it --> flag for interactive mode
    eg.- docker exec -it node-app bash
 
 8. To share any changes made inside of a file to the host machine with the container we are going to user VOLUMS
@@ -79,27 +81,55 @@
 17. List all created volumes
     docker volume ls 
     docker volume --help <-- to check all the command related to volume   
-18. Remove all unused local volumes
+
+18. Remove docker container and remove volumes as well
+    docker rf <containerId or containername> -fv
+
+19. Remove all unused local volumes: use this command only if docker containers are running, so that the volumes which are getting used will not be deleted
     docker volume prune
 
-19.**** To Get all the meta information about a container - id,name,Host config,container ip address, Network settings/config etc
+20.**** To Get all the meta information about a container - id,name,Host config,container ip address, Network settings/config etc
     docker inspect <container_name>
     eg.- docker inspect node_docker-node-app-1
          docker inspect node_docker-mongo-1 
 
-20. List all the Network created with docker
+21. List all the Network created with docker
     docker network ls 
 
-21. Inspect a specific network created by docker
+22. Inspect a specific network created by docker
     docker network inspect <network_name>
     eg.- docker network inspect node_docker_default
 
-22. To check all the logs related to a container
+23. To check all the logs related to a container
     docker logs <container_name>
-    eg.- docker logs node_docker-node-app-1      
+    eg.- docker logs node_docker-node-app-1
 
-23. Spining up more than once container at a time
+
+***************************************** DOCKER COMPOSE ***************************************************
+=> Provides the capability to run multiple container with ease, by just running few simple command
+=> Without docker compose if we want to run multiple container we have to run a long command for each container individual
+
+24: Build and run all services using docker compose
+    - docker-compose up
+    - docker-compose up -d <= run in detached mode
+    - docker-compose up -d build <= build the image and run the container, we need to do this every time whenever we make any changes to package.json of docker file or docker-compose file 
+
+25. Stop all the services along with their volumes using docker compose
+    docker-compose down -v
+    
+26. Spining up more than once container at a time
     docker compose -f <filename> -f<filename> up -d --scale <servicename>=<numberofinstance>
     eg.- docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --scale node-app=2
 
-*** Bind mount we only use in developmnet mode, not required in production   
+27. To see all the enviroment variables set in the machine
+    printenv    
+
+=> Bind mount(Volumes in docker) we only use in developmnet mode, not required in production
+
+=> .dockerignore: Dockerfile and docker-compose files we don't want to copy inside the container becuase there is no use of those files inside 
+                  the container,We add these files inside a dockerignore file   
+
+
+ ************************************* Mongo Shell ***********************************************************
+ 1. Login mongodb using shell
+    mongosh -u "<username>" -p "<password>"                 

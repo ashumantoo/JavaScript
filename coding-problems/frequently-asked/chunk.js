@@ -5,24 +5,23 @@
 // [["a"], ["b"], ["c"]]
 
 function chunk(chunkArr, size) {
-  currentCount = 0;
   currentArry = [];
   result = [];
   for (let i = 0; i < chunkArr.length; i++) {
-    if (currentCount !== size) {
+    if (currentArry.length !== size) {
       currentArry.push(chunkArr[i])
-      currentCount++
     } else {
+      result.push(currentArry)
       currentArry = [chunkArr[i]];
-      currentCount = 1
     }
-    if (currentArry.length === size || i == chunkArr.length - 1) {
+    if (i == chunkArr.length - 1) {
       result.push(currentArry)
     }
-    console.log("Result: ",result)
   }
+  return result
 }
 
 
-// chunk([1, 2, 3, 4, 5], 4)
-// chunk(["a", "b", "c", "d", "e"], 4)
+// const outputData = chunk([1, 2, 3, 4, 5], 1)
+const outputData = chunk(["a", "b", "c", "d", "e"], 2)
+console.log("Result : ", outputData)
